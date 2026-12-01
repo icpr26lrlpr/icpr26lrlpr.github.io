@@ -10,6 +10,18 @@
 		
 		<!-- Load Tailwind CSS -->
 		<script src="https://cdn.tailwindcss.com"></script>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						colors: {
+							cyan: { DEFAULT: '#06b6d4' },
+							'dark-blue': '#1e3a8a'
+						}
+					}
+				}
+			}
+		</script>
 		<!-- Use Inter font -->
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
 		<style>
@@ -17,9 +29,6 @@
 			font-family: 'Inter', sans-serif;
 			background-color: #f7f9fb;
 			}
-			.text-cyan { color: #06b6d4; }
-			.bg-dark-blue { background-color: #1e3a8a; }
-			.text-dark-blue { color: #1e3a8a; }
 			.hover-effect:hover {
 			transform: translateY(-2px);
 			box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -187,7 +196,7 @@
 							<b>The ICPR 2026 LRLPR competition has concluded</b>. The dataset created for the competition has been officially named <b>LRLPR-26</b>, and you can now access its official repository&nbsp;<a href="https://github.com/raysonlaroca/lrlpr-26-dataset" target="_blank" class="text-cyan font-semibold hover:underline">here</a>.
 						</p>
 					</div>
-				</br>
+				<br>
 
 				<!-- Dataset Illustration: Figure 1 -->
 				<div class="mb-2 flex justify-center">
@@ -211,9 +220,9 @@
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.047A12.003 12.003 0 0012 21a12.003 0 008.618-3.047z"></path>
 									</svg>
 									<div>
-										<span class="font-semibold">Per Track:</span> 5 Low-Resolution&nbsp;(LR) images and 5 High-Resolution&nbsp;(HR) images (see <a href="#figure-1" class="hover:underline">Figure&nbsp;1</a>).
+										<span class="font-semibold">Per Track:</span> 5 Low-Resolution&nbsp;(LR) images and 5 High-Resolution&nbsp;(HR) images (see <a href="#figure-1" class="hover:underline figure-link">Figure&nbsp;1</a>).
 										<ul class="list-disc ml-5 mt-2 text-gray-600">
-											<li>The dataset creation process is illustrated in <a href="#figure-2" class="hover:underline">Figure&nbsp;2</a>.</li>
+											<li>The dataset creation process is illustrated in <a href="#figure-2" class="hover:underline figure-link">Figure&nbsp;2</a>.</li>
 										</ul>
 									</div>
 								</li>
@@ -233,7 +242,7 @@
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
 									</svg>
 									<div>
-										<span class="font-semibold">Scenario&nbsp;B (10,000 tracks):</span> newly collected specifically for this competition, using the same camera as Scenario&nbsp;A but oriented in a different direction. These tracks were captured under a wider range of environmental conditions (see <a href="#figure-3" class="hover:underline">Figure&nbsp;3</a>).
+										<span class="font-semibold">Scenario&nbsp;B (10,000 tracks):</span> newly collected specifically for this competition, using the same camera as Scenario&nbsp;A but oriented in a different direction. These tracks were captured under a wider range of environmental conditions (see <a href="#figure-3" class="hover:underline figure-link">Figure&nbsp;3</a>).
 										<ul class="list-disc ml-5 mt-2 text-gray-600">
 											<li>Each track includes <b>annotations</b> for the license plate text and layout. Corner annotations are not provided.</li>
 										</ul>
@@ -275,7 +284,7 @@
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
 									</svg>
 									<div>
-										<span class="font-semibold">Blind Test Set (3,000+ Tracks):</span> tracks sourced from Scenario&nbsp;B, used for final competition ranking.
+										<span class="font-semibold">Blind Test Set (3,000 Tracks):</span> tracks sourced from Scenario&nbsp;B, used for final competition ranking.
 									</div>
 								</li>
 								<li class="flex items-start">
@@ -340,7 +349,7 @@ track_00003,GHI9012;0.4521
 					<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
 						<p class="text-sm font-medium text-black"><b>Jan 19, 2026</b></p>
 						<p class="text-xl font-semibold text-dark-blue">Public Test Set Release</p>
-						<p class="text-xs text-gray-500">~30% of the blind test data (used for public leaderboard)</p>
+						<p class="text-xs text-gray-500">33.3% of the blind test data (used for public leaderboard)</p>
 					</div>
 					<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
 						<p class="text-sm font-medium text-red-500"><b>Feb 8, 2026</b></p>
@@ -409,9 +418,12 @@ track_00003,GHI9012;0.4521
 					<!-- Step-by-step -->
 					<div class="p-6 border border-gray-200 rounded-lg">
 						<h3 class="text-2xl font-bold text-cyan mb-4">Step by step</h3>
-						<ol class="space-y-4 text-gray-700 list-decimal ml-5">
+						<ol start="0" class="space-y-4 text-gray-700 list-decimal ml-5">
 							<li>
-								<span class="font-semibold">Read the rules:</span> please review the <a href="#rules-title" class="text-cyan font-semibold hover:underline">Rules</a> section below to ensure your participation and submissions comply with all requirements;
+								The instructions below describe the original participation process and are retained for historical reference. <b>The competition has concluded</b>. For current dataset access instructions, please refer to the <a href="https://github.com/raysonlaroca/lrlpr-26-dataset" target="_blank" class="text-cyan font-semibold hover:underline">official LRLPR-26 repository</a>.
+							</li>
+							<li>
+								<span class="font-semibold">Read the rules:</span> please review the <a href="#rules-title" class="text-cyan font-semibold hover:underline rules-link">Rules</a> section below to ensure your participation and submissions comply with all requirements;
 							</li>
 							<li>
 								<span class="font-semibold">Access the training data (deadline: 8 February):</span> download and sign the <a href="./license-agreement.pdf" class="text-cyan font-semibold hover:underline" target="_blank">license agreement</a>, then submit the signed document via the <a href="https://forms.gle/ZDDjAtD1MgsPq5A9A" class="text-cyan font-semibold hover:underline" target="_blank">ICPR26-LRLPR Dataset Request Form</a>. A Gmail account is required to submit the agreement through the form; however, you must provide an <b>institutional email address</b> in the designated field. The dataset will be made available exclusively for <b>non-commercial use</b> and only to institutional email addresses associated with <u>educational</u> or <u>research</u> organizations (e.g., .edu, .ac, or similar). After submitting the request <u>and completing your registration for the competition on <a href="https://www.codabench.org/competitions/12259/#/participate-tab" target="_blank" class="text-cyan font-semibold hover:underline">Codabench</a></u>, you will receive a download link for the training dataset (please check your spam/junk folder after a few days);
@@ -533,12 +545,13 @@ track_00003,GHI9012;0.4521
 								Ranking Rule
 							</h4>
 							<ul class="list-disc ml-5 text-gray-600">
-								<li>The team with the <b>largest</b> Confidence Gap ranks <b>higher</b>.</li>
-								<ul class="list-disc ml-5 text-gray-600">
-									<li>
-										A larger gap reflects better confidence separation between correct and incorrect predictions.
-									</li>
-								</ul>
+								<li>The team with the <b>largest</b> Confidence Gap ranks <b>higher</b>.
+									<ul class="list-disc ml-5 text-gray-600">
+										<li>
+											A larger gap reflects better confidence separation between correct and incorrect predictions.
+										</li>
+									</ul>
+								</li>
 							</ul>
 						</div>
 					</div>
@@ -561,11 +574,11 @@ track_00003,GHI9012;0.4521
 							</li>
 							<li class="mt-1">
 								For the <b>public test set</b>, teams are subject to the following submission limits:
-							</li>
 								<ul class="list-disc ml-5 text-gray-600">
 									<li>5 submissions per day;</li>
 									<li>25 total submissions.</li>
 								</ul>
+							</li>
 							<li class="mt-1">
 								For the <b>blind test set</b>, teams are subject to the following submission limits:
 								<ul class="list-disc ml-5 text-gray-600">
@@ -585,7 +598,7 @@ track_00003,GHI9012;0.4521
 								
 						<p class="text-sm text-gray-700 mt-4">
 							<b>Reminder:</b> please review the
-							<a href="#rules-title" class="text-cyan font-semibold hover:underline">Rules</a>
+							<a href="#rules-title" class="text-cyan font-semibold hover:underline rules-link">Rules</a>
 							before participating.
 						</p>
 					</div>
@@ -599,10 +612,11 @@ track_00003,GHI9012;0.4521
 								<b>certificate of participation</b> from the competition organizers;
 							</li>
 							<li class="mb-1">The <b>top 3</b> participating teams will receive <b>certificates of achievement</b> from the ICPR 2026 committee;</li>
-							<li>The <b>top 5</b> teams will be invited to <b>contribute to the competition summary paper</b> to be included in the ICPR 2026 proceedings.</li>
-							<ul class="mt-1 list-disc ml-5 text-gray-600">
-								<li>Additional teams may be invited to contribute, contingent upon the final ranking and the overall number of participating teams.</li>
-							</ul>
+							<li>The <b>top 5</b> teams will be invited to <b>contribute to the competition summary paper</b> to be included in the ICPR 2026 proceedings.
+								<ul class="mt-1 list-disc ml-5 text-gray-600">
+									<li>Additional teams may be invited to contribute, contingent upon the final ranking and the overall number of participating teams.</li>
+								</ul>
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -731,7 +745,7 @@ track_00003,GHI9012;0.4521
 					<p class="text-gray-700 mb-5">If you use the <a href="https://github.com/raysonlaroca/lrlpr-26-dataset" target="_blank" class="text-cyan font-semibold hover:underline">LRLPR-26 dataset</a> or refer to the ICPR 2026 LRLPR competition, please cite the competition summary paper:</p>
 					<ul class="list-disc ml-5 mb-4 text-sm text-gray-700">
 						<li class="break-words">
-							R. Laroca, V. Nascimento, D. Kim, S. Chung, S. Bae, U. Seo, S. Oh, C. M. Phung, M. G. Vo, X. Ye, Y. Du, Y. Su, Z. Chen, S. Heo, H. Lee, K. Na, K. V. Vu Nguyen, S. T. Pham, D. N. N. Phung, T. P. Le, V. N. Vo Tran, D. Menotti, <i>"ICPR 2026 Competition on Low-Resolution License Plate Recognition,"</i> in International Conference on Pattern Recognition (ICPR), pp. 256-275, Aug 2026.
+							R. Laroca, V. Nascimento, D. Kim, S. Chung, S. Bae, U. Seo, S. Oh, C. M. Phung, M. G. Vo, X. Ye, Y. Du, Y. Su, Z. Chen, S. Heo, H. Lee, K. Na, K. V. Vu Nguyen, S. T. Pham, D. N. N. Phung, T. P. Le, V. N. Vo Tran, and D. Menotti, <i>"ICPR 2026 Competition on Low-Resolution License Plate Recognition,"</i> in International Conference on Pattern Recognition (ICPR), pp. 256-275, Aug 2026.
 						</li>
 					</ul>
 					<pre class="whitespace-pre-wrap break-words bg-gray-100 border border-gray-200 rounded-lg p-4 text-sm text-gray-800"><code>@inproceedings{laroca2026competition,
@@ -784,14 +798,13 @@ track_00003,GHI9012;0.4521
 			}
 			
 			document.addEventListener("DOMContentLoaded", () => {
-			  // Submission format link
-			  const submissionLink = document.querySelector("a[href='#submission-format']");
-			  if (submissionLink) {
-				submissionLink.addEventListener("click", (e) => {
+			  // Submission format links (can be multiple)
+			  document.querySelectorAll("a[href='#submission-format']").forEach((a) => {
+				a.addEventListener("click", (e) => {
 				  e.preventDefault();
 				  flashHighlight("submission-format");
 				});
-			  }
+			  });
 			
 			  // Rules links (can be multiple)
 			  document.querySelectorAll(".rules-link").forEach((a) => {
